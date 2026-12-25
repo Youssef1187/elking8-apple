@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اسكربت الكينج</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#020808;color:white;font-family:Arial,Tahoma,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.screen{position:relative;width:100%;max-width:520px;height:100svh;min-height:570px;margin:auto;background-size:100% 100%;background-repeat:no-repeat;background-position:center;isolation:isolate;container-type:inline-size}
+#welcome{background-image:url("file_00000000c2c091f49fb3f3f9ba098947.png")}
+#login{background-image:url("file_00000000404c9246bed01d030ed2ea45.png")}
+#game{background-image:url("file_000000003e209210a70b323a0f1ff1b1.png")}
+.hot{position:absolute;border:0;background:transparent;color:transparent;z-index:4}
+.patch{position:absolute;display:grid;place-content:center;text-align:center;background:#020304;color:white;font-weight:900;line-height:1.2;z-index:2;overflow:hidden}
+.category{left:22%;top:17.6%;width:56%;height:4.1%;border-radius:30px;font-size:5.1cqw}
+.brand{left:9.8%;top:23.1%;width:80.4%;height:7.4%;border-radius:22px;font-size:12.2cqw;letter-spacing:1px;direction:ltr;text-shadow:0 2px 1px #585858,0 0 8px #555}
+.brand b{color:#ffd800}
+.welcome-upper{left:7.5%;top:52.45%;width:85%;height:8%;border-radius:10px;font-size:5.3cqw}
+.welcome-lower{left:7.5%;top:68.3%;width:85%;height:10.3%;border-radius:10px;font-size:4.8cqw}
+.welcome-strip{left:8%;top:81.7%;width:84%;height:3.8%;background:linear-gradient(#9b0b0a,#500303);font-size:3.9cqw;border-radius:22px}
+.login-label{left:18%;top:53.2%;width:64%;height:6.7%;border-radius:20px;font-size:5.4cqw}
+input{position:absolute;left:20.8%;width:66%;height:6.45%;border:0;border-radius:6px;background:#f0f1f4;color:#151515;text-align:center;font-size:4.8cqw;outline:none;z-index:4}
+input:focus{outline:2px solid #54c6ff}
+#uid{top:62.1%}
+#code{top:76.7%}
+.game-brand{left:28%;top:10.05%;width:44%;height:3.5%;border-radius:18px;font-size:6.4cqw;direction:ltr}
+.game-name{left:27%;top:15.35%;width:46%;height:3%;border-radius:8px;font-size:3.7cqw}
+#tiles{position:absolute;inset:0;pointer-events:none;z-index:2}
+.level{position:absolute;left:6%;width:17%;height:3.75%;transform:translateY(-50%);display:grid;place-items:center;font-size:4.4cqw;font-weight:bold;color:#fff;background:#061a12;border-radius:25px}
+.tile{position:absolute;width:12.25%;height:6.75%;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:transparent}
+.tile.bottom-cover{background:repeating-linear-gradient(0deg,#783f14 0,#ba702b 8px,#e4a052 10px,#9b541b 11px);border:2px solid #d99350;box-shadow:inset 0 2px 2px #ffe0aa}
+.tile.revealed{background:radial-gradient(ellipse at center,#174f2e,#082218);border:1px solid #65e591;box-shadow:inset 0 0 5px #17b35b,0 0 4px #34cf73}
+.fruit{position:relative;width:76%;height:74%;filter:drop-shadow(0 2px 2px #0009)}
+.apple{border-radius:45% 45% 50% 50%/40% 40% 60% 60%;background:radial-gradient(ellipse at 29% 17%,#ffede6 0%,#ff7771 9%,#ff2724 25%,#cc0a10 60%,#6b0109 100%);box-shadow:inset 0 -3px 4px #6c0005}
+.apple:before{content:"";position:absolute;left:49%;top:-19%;width:7%;height:25%;background:linear-gradient(90deg,#78401c,#e2a052);border-radius:5px;transform:rotate(15deg)}
+.apple:after{content:"";position:absolute;left:55%;top:-13%;width:43%;height:22%;background:linear-gradient(90deg,#a4e32f,#29a32b);border-radius:80% 0 80% 0;transform:rotate(-17deg)}
+.core{background:linear-gradient(#ff4545 0%,#b6090f 20%,#fff5c5 21%,#f3d591 79%,#cf1d1d 80%,#9e0610 100%);clip-path:polygon(0 1%,100% 1%,90% 17%,75% 26%,64% 40%,63% 50%,64% 60%,75% 74%,90% 83%,100% 99%,0 99%,10% 83%,25% 74%,36% 60%,37% 50%,36% 40%,25% 26%,10% 17%)}
+.core:before,.core:after{content:"";position:absolute;width:8%;height:16%;left:45%;top:42%;background:#562c12;border-radius:70% 40%;transform:rotate(-21deg)}
+.core:after{left:56%;transform:rotate(24deg)}
+.game-foot{position:absolute;bottom:.4%;left:8%;width:84%;background:#04160f;color:#e7f9e9;text-align:center;font-size:2.7cqw;line-height:1.3;border-radius:9px;padding:2px}
+button:focus-visible{outline:3px solid #8bd4ff}
+</style>
+</head>
+<body>
+<section id="welcome" class="screen">
+<div class="patch category">لعبة التفاحة</div>
+<div class="patch brand"><span>ELKING<b>8</b></span></div>
+<div class="patch welcome-upper">تفعيل لعبة التفاحة<br>باستخدام كود اللعبة</div>
+<div class="patch welcome-lower">اضغط ابدأ للانتقال إلى<br>صفحة التفعيل</div>
+<div class="patch welcome-strip">لعبة مستقلة لا تتصل بأي منصة مراهنات</div>
+<button class="hot" type="button" style="left:20%;top:87.8%;width:60%;height:10%" onclick="show('login')" aria-label="ابدأ">ابدأ</button>
+</section>
+<section id="login" class="screen" hidden>
+<div class="patch category">لعبة التفاحة</div>
+<div class="patch brand"><span>ELKING<b>8</b></span></div>
+<div class="patch login-label">ID اللعبة المحلي<br>ELKING8</div>
+<form id="activation" autocomplete="off">
+<input id="uid" placeholder="أدخل أي رقم" inputmode="numeric" aria-label="رقم محلي" dir="ltr" maxlength="30">
+<input id="code" placeholder="أدخل كود التفعيل هنا" type="password" inputmode="numeric" aria-label="كود التفعيل">
+<button class="hot" type="submit" style="left:17%;top:87.4%;width:66%;height:10.1%" aria-label="تفعيل الاسكربت">تفعيل الاسكربت</button>
+</form>
+</section>
+<section id="game" class="screen" hidden>
+<div class="patch game-brand">ELKING8</div>
+<div class="patch game-name">لعبة التفاحة</div>
+<div id="tiles" aria-label="٥٠ خانة"></div>
+<button class="hot" type="button" style="left:52%;top:87.8%;width:37%;height:9.8%" onclick="play()" aria-label="ابدأ">ابدأ</button>
+<button class="hot" type="button" style="left:10%;top:87.8%;width:39%;height:9.8%" onclick="reset()" aria-label="إعادة">إعادة</button>
+<div class="game-foot">نتائج اللعبة للترفيه فقط وليست توقعات لأي منصة خارجية</div>
+</section>
+<script>
+const rowCenters=[23.55,30.72,37.96,45.1,51.67,57.98,63.94,69.43,75.07,81.58];
+const colCenters=[31.55,45.15,58.8,72.35,85.95];
+let previous='';
+function show(page){
+ ['welcome','login','game'].forEach(id=>document.getElementById(id).hidden=id!==page);
+ window.scrollTo(0,0);
+}
+function normalize(s){return s.trim().replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)))}
+document.getElementById('activation').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=normalize(document.getElementById('uid').value);
+ const code=normalize(document.getElementById('code').value);
+ if(!/^\d{1,30}$/.test(id)){alert('اكتب أي رقم محلي');return}
+ if(code!=='24810'){alert('كود التفعيل غير صحيح');return}
+ document.getElementById('uid').value='';
+ document.getElementById('code').value='';
+ reset();show('game');
+});
+function reset(){
+ const board=document.getElementById('tiles');board.replaceChildren();
+ rowCenters.forEach((y,r)=>{
+  const label=document.createElement('span');label.className='level';label.style.top=y+'%';label.textContent=10-r;board.append(label);
+  colCenters.forEach(x=>{
+   const tile=document.createElement('div');tile.className='tile'+(r===9?' bottom-cover':'');
+   tile.style.top=y+'%';tile.style.left=x+'%';
+   tile.setAttribute('aria-label','خانة مغطاة');board.append(tile);
+  });
+ });
+}
+function newPattern(){
+ return Array.from({length:10},()=>{
+  const row=[1,1,1,0,0];
+  for(let i=4;i>0;i--){let j=Math.floor(Math.random()*(i+1));[row[i],row[j]]=[row[j],row[i]]}
+  return row.join('');
+ }).join('');
+}
+function play(){
+ let pattern;
+ do{pattern=newPattern()}while(pattern===previous);
+ previous=pattern;
+ document.querySelectorAll('.tile').forEach((tile,i)=>{
+  const whole=pattern[i]==='1';
+  const fruit=document.createElement('span');
+  fruit.className='fruit '+(whole?'apple':'core');
+  tile.classList.add('revealed');
+  tile.replaceChildren(fruit);
+  tile.setAttribute('aria-label',whole?'تفاحة سليمة':'تفاحة مأكولة');
+ });
+}
+reset();
+</script>
+</body>
+</html>
