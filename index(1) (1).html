@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اسكربت الكينج</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#06090b;color:white;font-family:Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+.screen{position:relative;width:100%;max-width:520px;height:100svh;min-height:570px;margin:auto;background-size:100% 100%;background-position:center;background-repeat:no-repeat;isolation:isolate}
+#welcome{background-image:url("file_00000000c2c091f49fb3f3f9ba098947.png")}
+#login{background-image:url("file_00000000404c9246bed01d030ed2ea45.png")}
+#game{background-image:url("file_000000003e209210a70b323a0f1ff1b1.png")}
+[hidden]{display:none!important}
+.hot{position:absolute;background:transparent;border:0;cursor:pointer;color:transparent}
+.cover{position:absolute;background:#080808;border:2px solid #ff3030;border-radius:14px;display:grid;place-content:center;text-align:center;padding:8px;box-shadow:0 0 12px #f22;font-size:clamp(14px,4vw,22px);font-weight:bold}
+.cover strong{font-size:1.6em;letter-spacing:1px;color:#fff}
+.cover small{font-size:.9em;line-height:1.6;color:#e5e5e5}
+input{position:absolute;left:10%;width:80%;height:6.2%;border:0;border-radius:18px;background:#f7f8fa;text-align:center;color:black;font-size:18px;outline-color:#01b6ff}
+.tile{position:absolute;width:12.4%;height:6.8%;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,6.4vw,34px);background:repeating-linear-gradient(0deg,#754014 0px,#a85e25 8px,#d78a37 10px);border:2px solid #f5ad59;color:#fff;box-shadow:0 2px 4px #000a,inset 0 1px 2px #ffe2a8}
+.tile.revealed{background:radial-gradient(ellipse,#285133,#0a2417);border-color:#69ec8f}
+.level{border-color:#45ff86;box-shadow:0 0 9px #25dc79;line-height:1;font-size:clamp(13px,4vw,23px)}
+.hint{position:absolute;right:4%;left:4%;bottom:.4%;color:#d3ffe2;text-align:center;font-size:11px;background:#03190e;border-radius:4px;line-height:1.3}
+button:focus-visible,input:focus-visible{outline:3px solid #65caff;outline-offset:2px}
+</style>
+</head>
+<body>
+<section id="welcome" class="screen">
+<div class="cover" style="top:17%;left:7%;width:86%;height:15%">لعبة التفاحة<strong>ELKING8</strong></div>
+<div class="cover" style="top:52%;left:5%;width:90%;height:34%"><strong>ELKING8</strong><br>لعبة مستقلة للترفيه فقط<br><br><small>بدون إيداع أو حساب خارجي</small></div>
+<button class="hot" style="top:88%;left:20%;width:60%;height:10%" onclick="show('login')" aria-label="ابدأ">ابدأ</button>
+</section>
+<section id="login" class="screen" hidden>
+<div class="cover" style="top:17%;left:7%;width:86%;height:15%">لعبة التفاحة<strong>ELKING8</strong></div>
+<div class="cover" style="top:52%;left:15%;width:70%;height:9%">ID محلي</div>
+<form id="activation">
+<input id="uid" style="top:62.3%" placeholder="أدخل أي رقم" inputmode="numeric" autocomplete="off" aria-label="رقم محلي">
+<input id="code" style="top:76.8%" placeholder="أدخل كود التفعيل" type="password" inputmode="numeric" autocomplete="off" aria-label="كود التفعيل">
+<button class="hot" style="top:88%;left:17%;width:66%;height:10%" type="submit" aria-label="تفعيل">تفعيل</button>
+</form>
+</section>
+<section id="game" class="screen" hidden>
+<div class="cover" style="top:9.4%;left:25%;width:50%;height:9.5%"><strong>ELKING8</strong><small>لعبة التفاحة المستقلة</small></div>
+<div id="tiles" aria-label="٥٠ خانة"></div>
+<button class="hot" style="top:88%;left:52%;width:37%;height:10%" onclick="play()" aria-label="ابدأ">ابدأ</button>
+<button class="hot" style="top:88%;left:11%;width:38%;height:10%" onclick="reset()" aria-label="إعادة">إعادة</button>
+<div class="hint">لعبة مستقلة للترفيه فقط؛ لا ترتبط بنتائج منصة خارجية</div>
+</section>
+<script>
+const rows=[20.2,27.4,34.6,41.8,48.5,54.5,60.5,66.5,72.1,78.3];
+let last='';
+function show(page){
+  for(const id of ['welcome','login','game'])document.getElementById(id).hidden=id!==page;
+  window.scrollTo(0,0);
+}
+document.getElementById('activation').addEventListener('submit',function(e){
+ e.preventDefault();
+ const id=document.getElementById('uid').value.trim().replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));
+ const code=document.getElementById('code').value.trim().replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));
+ if(!/^\d+$/.test(id)){alert('أدخل أي رقم محلي');return}
+ if(code!=='24810'){alert('كود التفعيل غير صحيح');return}
+ document.getElementById('uid').value='';
+ document.getElementById('code').value='';
+ reset();show('game');
+});
+function reset(){
+ const board=document.getElementById('tiles');board.innerHTML='';
+ for(let r=0;r<10;r++){
+  const level=document.createElement('div');
+  level.className='cover level';
+  level.style.cssText='left:5%;width:19%;height:4.8%;top:'+(rows[r]+1)+'%;';
+  level.textContent=10-r;board.appendChild(level);
+  for(let c=0;c<5;c++){
+   const tile=document.createElement('div');tile.className='tile';tile.style.top=rows[r]+'%';tile.style.left=(25.5+c*13.65)+'%';board.appendChild(tile);
+  }
+ }
+}
+function play(){
+ const tiles=document.querySelectorAll('.tile');let pattern;
+ do{
+  pattern=Array.from({length:10},()=>{
+   const p=[0,1,2,3,4];
+   for(let i=4;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+   return Array.from({length:5},(_,c)=>p.indexOf(c)<3?'A':'L').join('');
+  }).join('');
+ }while(pattern===last);
+ last=pattern;
+ tiles.forEach((tile,i)=>{tile.textContent=pattern[i]==='A'?'🍎':'🍃';tile.classList.add('revealed')});
+}
+reset();
+</script>
+</body>
+</html>
